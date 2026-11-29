@@ -40,17 +40,18 @@ func TestMigration(t *testing.T) {
 				script += "INSERT INTO missing_table VALUES (1);"
 			}
 			files := fstest.MapFS{
-				"migrations/001_initial.sql": {Data: []byte("-- already applied")},
-				"migrations/002_update.sql":  {Data: []byte(script)},
+				"migrations/001_initial.sql":  {Data: []byte("-- already applied")},
+				"migrations/002_meetings.sql": {Data: []byte("-- already applied")},
+				"migrations/003_update.sql":   {Data: []byte(script)},
 			}
 			err = migrate(context.Background(), db, path, true, files)
 			if (err == nil) != (scenario == "upgrade") {
 				t.Fatalf("unexpected migration result: %v", err)
 			}
 
-			wantVersion := 1
+			wantVersion := 2
 			if scenario == "upgrade" {
-				wantVersion = 2
+				wantVersion = 3
 			}
 			checkTeam(t, db, wantVersion)
 			if _, err := db.Exec("SELECT description FROM teams"); (err == nil) != (scenario == "upgrade") {
@@ -68,7 +69,7 @@ func TestMigration(t *testing.T) {
 				t.Fatal(err)
 			}
 			defer backup.Close()
-			checkTeam(t, backup, 1)
+			checkTeam(t, backup, 2)
 		})
 	}
 }

@@ -9,9 +9,14 @@ import (
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 
+	meetingbridge "oneonone/internal/meetings/adapters/wails"
+	meetingapp "oneonone/internal/meetings/application"
+	meetingstore "oneonone/internal/meetings/infrastructure/sqlite"
+	"oneonone/internal/meetings/infrastructure/templates"
 	"oneonone/internal/platform/sqlite"
 	teambridge "oneonone/internal/team/adapters/wails"
 	teamapp "oneonone/internal/team/application"
+	teamdomain "oneonone/internal/team/domain"
 	teamstore "oneonone/internal/team/infrastructure/sqlite"
 )
 
@@ -27,10 +32,18 @@ func Run(assets fs.FS) error {
 	defer db.Close()
 
 	directory := teamapp.NewDirectory(teamstore.NewRepository(db))
-	service := teambridge.NewService(directory)
+	template := templates.V1()
+	meetings := meetingapp.NewMeetings(meetingstore.NewRepository(db), template, teamdomain.LocalOwnerID)
+	meetingService, err := meetingbridge.NewMeetingService(meetings, template)
+	if err != nil {
+		return err
+	}
 	app := application.New(application.Options{
-		Name:     "OneOnOne",
-		Services: []application.Service{application.NewService(service)},
+		Name: "OneOnOne",
+		Services: []application.Service{
+			application.NewService(teambridge.NewService(directory)),
+			application.NewService(meetingService),
+		},
 		Mac: application.MacOptions{
 			ApplicationShouldTerminateAfterLastWindowClosed: true,
 		},

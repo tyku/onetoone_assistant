@@ -50,7 +50,7 @@ func listTeams(ctx context.Context, tx *sql.Tx) ([]domain.Team, error) {
 }
 
 func listMembers(ctx context.Context, tx *sql.Tx) ([]domain.TeamMember, error) {
-	rows, err := tx.QueryContext(ctx, "SELECT id, name, COALESCE(position, ''), COALESCE(team_id, '') FROM team_members ORDER BY name, id")
+	rows, err := tx.QueryContext(ctx, "SELECT id, name, COALESCE(position, ''), COALESCE(team_id, '') FROM team_members WHERE id <> ? ORDER BY name, id", domain.LocalOwnerID)
 	if err != nil {
 		return nil, err
 	}

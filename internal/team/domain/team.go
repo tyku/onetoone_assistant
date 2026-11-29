@@ -2,6 +2,9 @@ package domain
 
 import "context"
 
+// LocalOwnerID identifies the owner of the offline workspace in team_members.
+const LocalOwnerID = "local-owner"
+
 type Team struct {
 	ID   string
 	Name string

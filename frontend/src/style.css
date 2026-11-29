@@ -109,17 +109,42 @@ input, select {
   gap: .5rem;
 }
 
-.form-actions button {
+.form-actions button, .meeting-primary, .meeting-secondary, .meeting-rating button {
   border: 1px solid #c8d0dc;
   border-radius: .35rem;
   padding: .4rem .65rem;
   background: #fff;
 }
 
-.form-actions button[type="submit"] {
+.form-actions button[type="submit"], .meeting-primary, .meeting-rating button[aria-pressed="true"] {
   border-color: #1765bf;
   background: #1765bf;
   color: #fff;
+}
+
+.employee-meeting {
+  margin-top: 1.5rem;
+}
+
+.employee-meeting h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.25rem;
+}
+
+.employee-meeting time {
+  display: block;
+  margin-bottom: .75rem;
+}
+
+.meeting-rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem 0;
+}
+
+.meeting-rating button {
+  min-width: 2.5rem;
 }
 
 [role="alert"] {

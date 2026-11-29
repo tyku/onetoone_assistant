@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { addMember, addTeam, listDirectory, type Directory, type Member } from "../../api/team";
+import { EmployeeMeeting } from "../meetings/EmployeeMeeting";
 
 type Form = "team" | "member";
 
@@ -121,7 +122,10 @@ export function Workspace() {
       <main>
         <h1>{selected?.name ?? "Встречи 1:1"}</h1>
         {selected ? (
-          <p>{[selected.position, selectedTeam?.name ?? "Без команды"].filter(Boolean).join(" · ")}</p>
+          <>
+            <p>{[selected.position, selectedTeam?.name ?? "Без команды"].filter(Boolean).join(" · ")}</p>
+            <EmployeeMeeting key={selected.id} employeeId={selected.id} />
+          </>
         ) : (
           <p>{loading ? "Загрузка…" : directory?.members.length ? "Выбери сотрудника слева." : "Добавь сотрудника, чтобы открыть профиль."}</p>
         )}
