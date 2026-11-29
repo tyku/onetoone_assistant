@@ -6,8 +6,9 @@
 
 main {
   max-width: 60rem;
-  margin: 4rem auto;
-  padding: 0 1.5rem;
+  margin: 0;
+  padding: 2.5rem;
+  overflow-wrap: anywhere;
 }
 
 h1 {
@@ -18,4 +19,116 @@ h1 {
 p {
   margin: 0;
   color: #565b65;
+}
+
+body {
+  margin: 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #f6f7f9;
+  border-right: 1px solid #e1e5ec;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+
+button, input, select {
+  font: inherit;
+}
+
+button, summary {
+  cursor: pointer;
+}
+
+.sidebar > button, nav button {
+  display: block;
+  width: 100%;
+  padding: .55rem .65rem;
+  text-align: left;
+  color: inherit;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+.sidebar button:hover:not(:disabled), nav button[aria-current="true"] {
+  background: #e5effa;
+}
+
+nav {
+  margin-top: 1rem;
+  border-top: 1px solid #e1e5ec;
+  padding-top: .5rem;
+}
+
+summary {
+  padding: .4rem;
+  font-weight: 600;
+}
+
+nav button {
+  padding-left: 1.5rem;
+}
+
+fieldset {
+  border: 0;
+  padding: .5rem 0;
+  margin: 0;
+  min-width: 0;
+}
+
+label {
+  display: grid;
+  gap: .25rem;
+  margin-bottom: .65rem;
+}
+
+input, select {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #c8d0dc;
+  border-radius: .35rem;
+  background: #fff;
+  padding: .35rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: .5rem;
+}
+
+.form-actions button {
+  border: 1px solid #c8d0dc;
+  border-radius: .35rem;
+  padding: .4rem .65rem;
+  background: #fff;
+}
+
+.form-actions button[type="submit"] {
+  border-color: #1765bf;
+  background: #1765bf;
+  color: #fff;
+}
+
+[role="alert"] {
+  color: #a12222;
+  margin: .5rem 0;
+}
+
+@media (max-width: 480px) {
+  .workspace { grid-template-columns: 1fr; align-content: start; }
+  .sidebar { border-right: 0; border-bottom: 1px solid #e1e5ec; }
+  main { padding: 1rem; }
 }

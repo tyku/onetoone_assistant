@@ -10,6 +10,9 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/application"
 
 	"oneonone/internal/platform/sqlite"
+	teambridge "oneonone/internal/team/adapters/wails"
+	teamapp "oneonone/internal/team/application"
+	teamstore "oneonone/internal/team/infrastructure/sqlite"
 )
 
 func Run(assets fs.FS) error {
@@ -23,13 +26,16 @@ func Run(assets fs.FS) error {
 	}
 	defer db.Close()
 
+	directory := teamapp.NewDirectory(teamstore.NewRepository(db))
+	service := teambridge.NewService(directory)
 	app := application.New(application.Options{
-		Name: "OneOnOne",
+		Name:     "OneOnOne",
+		Services: []application.Service{application.NewService(service)},
 		Mac: application.MacOptions{
 			ApplicationShouldTerminateAfterLastWindowClosed: true,
 		},
 		Assets: application.AssetOptions{
-			Handler: application.AssetFileServerFS(assets),
+			Handler: application.BundledAssetFileServer(assets),
 		},
 	})
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
